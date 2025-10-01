@@ -69,6 +69,7 @@
                     <li class="nav-item"><a href="#news" class="nav-link">News</a></li>
                     <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
                     <li class="nav-item"><button class="btn btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button></li>
+                    <li class="nav-item"><button class="btn btn-danger ms-2" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</button></li>
                 </ul>
             </div>
         </div>
@@ -245,6 +246,31 @@
                 </div>
                 <div class="modal-footer justify-content-center border-0 pt-0">
                     <p class="text-muted">Don't have an account? <a href="#" class="text-primary text-decoration-none">Contact Admin</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Logout Modal -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header" id="modal-logout">
+                    <h5 class="modal-title" id="logoutModalLabel">Confirm Logout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to logout?
+                    <form action="" method="post">
+                        <label for="">Example Required Trigger function</label>
+                        <input type="text" class="form-control" required placeholder="Enter Something">
+                        <br>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Submit</button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                    <a href="../index.html" class="btn btn-danger">Yes</a>
                 </div>
             </div>
         </div>
