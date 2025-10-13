@@ -1,0 +1,900 @@
+<div class="row"></div>
+    <div class="col-xl-12"></div>
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="MSU Admin Dashboard" />
+        <meta name="author" content="Marinduque State University" />
+        <title>MarSU Admin Dashboard</title>
+        <link href="../css/style.min.css" rel="stylesheet" />
+        <link href="../css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="../css/bootstrap-icons.css">
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+        <link rel="stylesheet" href="/resources/demos/style.css">
+        <script src="../js/all.js" crossorigin="anonymous"></script>
+        <style>
+            :root {
+                --apple-green: #4CAF50;
+                --apple-green-dark: #388E3C;
+
+            }
+            
+            .sb-topnav {
+                background-color: var(--apple-green) !important;
+            }
+            .modal-title {
+                color: var(--apple-green);
+            }
+            .bg-primary {
+                background-color: var(--apple-green) !important;
+            }
+            .btn-primary {
+                background-color: var(--apple-green);
+                border-color: var(--apple-green);
+            }
+            .btn-primary:hover {
+                background-color: var(--apple-green-dark);
+                border-color: var(--apple-green-dark);
+            }
+            .sb-sidenav-dark .sb-sidenav-menu .nav-link:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+            .card {
+                border: none;
+                box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            }
+            .card-header {
+                background-color: white;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.075);
+            }
+            .sb-nav-fixed #layoutSidenav #layoutSidenav_nav {
+                box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            }
+        </style>
+                     
+    </head>
+    <body class="sb-nav-fixed">
+        <nav class="sb-topnav navbar navbar-expand navbar-dark">
+            <!-- Navbar Brand-->
+            <a class="navbar-brand ps-3" href="../index.html">
+                <img src="../assets/img/MARSU LOGO.png" alt="MarSU Logo" height="40" class="me-2">
+                MarSU Admin
+            </a>
+            <!-- Sidebar Toggle-->
+            <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!">
+                <i class="fas fa-bars"></i>
+            </button>
+            <!-- Navbar Search-->
+            <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+                <div class="input-group">
+                    <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
+                    <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
+                </div>
+            </form>
+            <!-- Navbar-->
+            <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-user fa-fw"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="#!">Profile Settings</a></li>
+                        <li><a class="dropdown-item" href="#!">Activity Log</a></li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+                <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                    <div class="sb-sidenav-menu">
+                        <div class="nav">
+                            <div class="sb-sidenav-menu-heading">Main</div>
+                            <a class="nav-link" href="dashboard.html">
+                                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                                Dashboard
+                            </a>
+                            <div class="sb-sidenav-menu-heading">Academic</div>
+                            <a class="nav-link" href="students.html">
+                                <div class="sb-nav-link-icon"><i class="fas fa-graduation-cap"></i></div>
+                                Students
+                            </a>
+                            <a class="nav-link" href="faculty.html">
+                                <div class="sb-nav-link-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                                Faculty
+                            </a>
+                            <a class="nav-link" href="courses.html">
+                                <div class="sb-nav-link-icon"><i class="fas fa-book"></i></div>
+                                Courses
+                            </a>
+                            <!-- <div class="sb-sidenav-menu-heading">Administration</div>
+                            <a class="nav-link" href="example.html">
+                                <div class="sb-nav-link-icon"><i class="fas fa-calendar"></i></div>
+                                Events
+                            </a>
+                            <a class="nav-link" href="#">
+                                <div class="sb-nav-link-icon"><i class="fas fa-bullhorn"></i></div>
+                                Announcements
+                            </a> -->
+                             <div class="sb-sidenav-menu-heading">Learning</div>
+                            <a class="nav-link active" href="javascript-guide.html">
+                                <div class="sb-nav-link-icon"><i class="fab fa-js"></i></div>
+                                JavaScript Guide
+                            </a>
+                             <a class="nav-link active" href="javascript-playground.html">
+                                <div class="sb-nav-link-icon"><i class="fas fa-code"></i></div>
+                                JavaScript Playground
+                            </a>
+                            <div class="sb-sidenav-menu-heading">BSIS STUDENTS</div>
+                            <a class="nav-link" href="#">
+                                <div class="sb-nav-link-icon"><i class="fas fa-user-graduate"></i></div>
+                                Student Portal
+                            </a>
+                            
+                        </div>
+                    </div>
+                    <div class="sb-sidenav-footer">
+                        <div class="small">Logged in as:</div>
+                        Administrator
+                    </div>
+                </nav>
+            </div>
+            <!--Content-->
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid px-4">
+                      <h1 class="mt-4 text-center">Introduction to JavaScript</h1>
+                      <ol class="breadcrumb mt-4">
+                        <li class="breadcrumb-item"><i class="fas fa-tachometer-alt"></i> JavaScript Playground</li>
+                      </ol>
+                  
+                      <div class="row mt-4">
+                        <!-- Column 1 -->
+                        <div class="col-lg-3 col-md-6 mb-4">
+                          <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                              <h4 class="card-title text-success">JavaScript Alerts</h4>
+                              <p>Click the buttons to display alert boxes:</p>
+                              <button class="btn btn-success w-100 mb-2" onclick="showAlert()">Simple Alert</button>
+                              <button class="btn btn-primary w-100" onclick="showAlertYesNo()">Confirm Alert</button> <br> <br>                              <h4 class="card-title text-success">Computation of Two Numbers</h4>
+                              <form onsubmit="computeSum(event)">
+                                <input type="text" id="number1" class="form-control mb-2" placeholder="Enter first number">
+                                <input type="text" id="number2" class="form-control mb-2" placeholder="Enter second number">
+                                <button type="submit" class="btn btn-success w-100">Compute Sum</button>
+                              </form>
+                              <div class="demo">
+                                <h4 class="card-title text-success">Selectmenu</h4>
+                                <form action="#">
+                                 
+                                  <fieldset>
+                                    <label for="speed">Select a speed</label>
+                                    <select name="speed" id="speed">
+                                      <option>Slower</option>
+                                      <option>Slow</option>
+                                      <option selected="selected">Medium</option>
+                                      <option>Fast</option>
+                                      <option>Faster</option>
+                                    </select>
+                                 
+                                    <label for="files">Select a file</label>
+                                    <select name="files" id="files">
+                                      <optgroup label="Scripts">
+                                        <option value="jquery">jQuery.js</option>
+                                        <option value="jqueryui">ui.jQuery.js</option>
+                                      </optgroup>
+                                      <optgroup label="Other files">
+                                        <option value="somefile">Some unknown file</option>
+                                        <option value="someotherfile">Some other file with a very long option text</option>
+                                      </optgroup>
+                                    </select>
+                                 
+                                    <label for="number">Select a number</label>
+                                    <select name="number" id="number">
+                                      <option>1</option>
+                                      <option selected="selected">2</option>
+                                      <option>3</option>
+                                      <option>4</option>
+                                      <option>5</option>
+                                      <option>6</option>
+                                      <option>7</option>
+                                      <option>8</option>
+                                      <option>9</option>
+                                      <option>10</option>
+                                      <option>11</option>
+                                      <option>12</option>
+                                      <option>13</option>
+                                      <option>14</option>
+                                      <option>15</option>
+                                      <option>16</option>
+                                      <option>17</option>
+                                      <option>18</option>
+                                      <option>19</option>
+                                    </select>
+                                 
+                                    <label for="salutation">Select a title</label>
+                                    <select name="salutation" id="salutation">
+                                      <option disabled="" selected="">Please pick one</option>
+                                      <option>Mr.</option>
+                                      <option>Mrs.</option>
+                                      <option>Dr.</option>
+                                      <option>Prof.</option>
+                                      <option>Other</option>
+                                    </select>
+                                  </fieldset>
+                                 
+                                </form>
+                                 
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                  
+                        <!-- Column 2 -->
+                        <div class="col-lg-3 col-md-6 mb-4">
+                          <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                              <h4 class="card-title text-success">Autocomplete Tags</h4>
+                              <p>Start typing to test the autocomplete:</p>
+                              <div class="ui-widget">
+                                    <label for="tags" class="form-label">Programming Languages</label>
+                                    <input id="tags" class="form-control" size="50" />
+                              </div>
+                              <h4 class="card-title text-success">Shape Customization</h4>
+                              <p>Experiment with shapes and styles below:</p>
+                                <div class="controls text-center">
+                                  <div class="brand-wrap mb-3">
+                                    <label class="form-label fw-bold">Select Brand:</label><br>
+                                    <select id="brand" class="form-select mb-2">
+                                      <option value="jquery">jQuery</option>
+                                      <option value="jquery-ui">jQuery UI</option>
+                                      <option value="jquery-mobile">jQuery Mobile</option>
+                                      <option value="sizzle">Sizzle</option>
+                                      <option value="qunit">QUnit</option>
+                                    </select>
+                                  </div>
+                                  <div class="shape circle background jquery-ui mx-auto"></div>
+                                </div>
+                                <h4 class="card-title text-success">Spinner</h4>
+                                <p>
+                                  <label for="spinner">Select a value:</label>
+                                  <input id="spinner" name="value">
+                                </p>
+                                 
+                                <p>
+                                  <button id="disable">Toggle disable/enable</button>
+                                  <button id="destroy">Toggle widget</button>
+                                </p>
+                                 
+                                <p>
+                                  <button id="getvalue">Get value</button>
+                                  <button id="setvalue">Set value to 5</button>
+                                </p>
+                                <h4 class="card-title text-success">Tool Tip</h4>
+                                <p><a href="#" title="That's what this widget is">Tooltips</a> can be attached to any element. When you hover
+                                  the element with your mouse, the title attribute is displayed in a little box next to the element, just like a native tooltip.</p>
+                                  <p>But as it's not a native tooltip, it can be styled. Any themes built with
+                                  <a href="https://jqueryui.com/themeroller/" title="ThemeRoller: jQuery UI's theme builder application">ThemeRoller</a>
+                                  will also style tooltips accordingly.</p>
+                                  <p>Tooltips are also useful for form elements, to show some additional information in the context of each field.</p>
+                                  <p><label for="age">Your age:</label><input id="age" title="We ask for your age only for statistical purposes."></p>
+                                  <p>Hover the field to see the tooltip.</p>
+                                
+                            </div>
+                          </div>
+                        </div>
+                  
+                        <!-- Column 3 -->
+                        <div class="col-lg-3 col-md-6 mb-4">
+                          <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <div class="widget">
+                                    <h4 class="card-title text-success">Controlgroup</h4>
+                                    <fieldset>
+                                      <legend>Rental Car</legend>
+                                      <div class="controlgroup">
+                                        <select id="car-type">
+                                          <option>Compact car</option>
+                                          <option>Midsize car</option>
+                                          <option>Full size car</option>
+                                          <option>SUV</option>
+                                          <option>Luxury</option>
+                                          <option>Truck</option>
+                                          <option>Van</option>
+                                        </select>
+                                        <label for="transmission-standard">Standard</label>
+                                        <input type="radio" name="transmission" id="transmission-standard">
+                                        <label for="transmission-automatic">Automatic</label>
+                                        <input type="radio" name="transmission" id="transmission-automatic">
+                                        <label for="insurance">Insurance</label>
+                                        <input type="checkbox" name="insurance" id="insurance">
+                                        <label for="horizontal-spinner" class="ui-controlgroup-label"># of cars</label>
+                                        <input id="horizontal-spinner" class="ui-spinner-input">
+                                        <button>Book Now!</button>
+                                      </div>
+                                    </fieldset>
+                                    <br>
+                                    <fieldset>
+                                      <legend>Rental Car</legend>
+                                      <div class="controlgroup-vertical">
+                                        <select>
+                                          <option>Compact car</option>
+                                          <option>Midsize car</option>
+                                          <option>Full size car</option>
+                                          <option>SUV</option>
+                                          <option>Luxury</option>
+                                          <option>Truck</option>
+                                          <option>Van</option>
+                                        </select>
+                                        <label for="transmission-standard-v">Standard</label>
+                                        <input type="radio" name="transmission-v" id="transmission-standard-v">
+                                        <label for="transmission-automatic-v">Automatic</label>
+                                        <input type="radio" name="transmission-v" id="transmission-automatic-v">
+                                        <label for="insurance-v">Insurance</label>
+                                        <input type="checkbox" name="insurance" id="insurance-v">
+                                        <label for="vertical-spinner" class="ui-controlgroup-label"># of cars</label>
+                                        <input id="vertical-spinner" class="ui-spinner-input">
+                                        <button id="book">Book Now!</button>
+                                      </div>
+                                    </fieldset>
+                                  </div>
+                              
+                            </div>
+                          </div>
+                        </div>
+                  
+                        <!-- Column 4 -->
+                        <div class="col-lg-3 col-md-6 mb-4">
+                          <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <div>
+                                    <h4 class="card-title text-success">Controlgroup</h4>
+                                    <p>Date: <input type="text" id="datepicker" class="form-control"></p>
+                                </div>
+                                <div id="dialog" title="Basic dialog">
+                                    
+                                    <p>This is the default dialog which is useful for displaying information. The dialog window can be moved, resized and closed with the 'x' icon.</p>
+                                </div>
+                                <div>
+                                    <h4 class="card-title text-success">Menu</h4>
+                                    <ul id="menu">
+                                        <li class="ui-state-disabled"><div>Toys (n/a)</div></li>
+                                        <li><div>Books</div></li>
+                                        <li><div>Clothing</div></li>
+                                        <li><div>Electronics</div>
+                                          <ul>
+                                            <li class="ui-state-disabled"><div>Home Entertainment</div></li>
+                                            <li><div>Car Hifi</div></li>
+                                            <li><div>Utilities</div></li>
+                                          </ul>
+                                        </li>
+                                        <li><div>Movies</div></li>
+                                        <li><div>Music</div>
+                                          <ul>
+                                            <li><div>Rock</div>
+                                              <ul>
+                                                <li><div>Alternative</div></li>
+                                                <li><div>Classic</div></li>
+                                              </ul>
+                                            </li>
+                                            <li><div>Jazz</div>
+                                              <ul>
+                                                <li><div>Freejazz</div></li>
+                                                <li><div>Big Band</div></li>
+                                                <li><div>Modern</div></li>
+                                              </ul>
+                                            </li>
+                                            <li><div>Pop</div></li>
+                                          </ul>
+                                        </li>
+                                        <li class="ui-state-disabled"><div>Specials (n/a)</div></li>
+                                      </ul>                                      
+                                       
+                                </div>
+                                <div id="dialog" title="File Download">
+                                    <h4 class="card-title text-success">Download</h4>
+                                    <div class="progress-label">Starting download...</div>
+                                    <div id="progressbar"></div>
+                                  </div>
+                                  <button id="downloadButton">Start Download</button>
+                                </div> 
+                                <h4 class="card-title text-success">Slider</h4>
+                                <p class="ui-state-default ui-corner-all ui-helper-clearfix" style="padding:4px;">
+                                  <span class="ui-icon ui-icon-pencil" style="float:left; margin:-2px 5px 0 0;"></span>
+                                  Simple Colorpicker
+                                </p>
+                                
+                                <div id="red"></div>
+                                <div id="green"></div>
+                                <div id="blue"></div>
+                                
+                                <div id="swatch" class="ui-widget-content ui-corner-all"></div>
+                                <h4 class="card-title text-success">Tabs</h4>
+                                <div id="tabs">
+                                  <ul>
+                                    <li><a href="#tabs-1">Nunc tincidunt</a></li>
+                                    <li><a href="#tabs-2">Proin dolor</a></li>
+                                    <li><a href="#tabs-3">Aenean lacinia</a></li>
+                                  </ul>
+                                  <div id="tabs-1">
+                                    <p>Proin elit arcu, rutrum commodo, vehicula tempus, commodo a, risus. Curabitur nec arcu. Donec sollicitudin mi sit amet mauris. Nam elementum quam ullamcorper ante. Etiam aliquet massa et lorem. Mauris dapibus lacus auctor risus. Aenean tempor ullamcorper leo. Vivamus sed magna quis ligula eleifend adipiscing. Duis orci. Aliquam sodales tortor vitae ipsum. Aliquam nulla. Duis aliquam molestie erat. Ut et mauris vel pede varius sollicitudin. Sed ut dolor nec orci tincidunt interdum. Phasellus ipsum. Nunc tristique tempus lectus.</p>
+                                  </div>
+                                  <div id="tabs-2">
+                                    <p>Morbi tincidunt, dui sit amet facilisis feugiat, odio metus gravida ante, ut pharetra massa metus id nunc. Duis scelerisque molestie turpis. Sed fringilla, massa eget luctus malesuada, metus eros molestie lectus, ut tempus eros massa ut dolor. Aenean aliquet fringilla sem. Suspendisse sed ligula in ligula suscipit aliquam. Praesent in eros vestibulum mi adipiscing adipiscing. Morbi facilisis. Curabitur ornare consequat nunc. Aenean vel metus. Ut posuere viverra nulla. Aliquam erat volutpat. Pellentesque convallis. Maecenas feugiat, tellus pellentesque pretium posuere, felis lorem euismod felis, eu ornare leo nisi vel felis. Mauris consectetur tortor et purus.</p>
+                                  </div>
+                                  <div id="tabs-3">
+                                    <p>Mauris eleifend est et turpis. Duis id erat. Suspendisse potenti. Aliquam vulputate, pede vel vehicula accumsan, mi neque rutrum erat, eu congue orci lorem eget lorem. Vestibulum non ante. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Fusce sodales. Quisque eu urna vel enim commodo pellentesque. Praesent eu risus hendrerit ligula tempus pretium. Curabitur lorem enim, pretium nec, feugiat nec, luctus a, lacus.</p>
+                                    <p>Duis cursus. Maecenas ligula eros, blandit nec, pharetra at, semper at, magna. Nullam ac lacus. Nulla facilisi. Praesent viverra justo vitae neque. Praesent blandit adipiscing velit. Suspendisse potenti. Donec mattis, pede vel pharetra blandit, magna ligula faucibus eros, id euismod lacus dolor eget odio. Nam scelerisque. Donec non libero sed nulla mattis commodo. Ut sagittis. Donec nisi lectus, feugiat porttitor, tempor ac, tempor vitae, pede. Aenean vehicula velit eu tellus interdum rutrum. Maecenas commodo. Pellentesque nec elit. Fusce in lacus. Vivamus a libero vitae lectus hendrerit hendrerit.</p>
+                                  </div>
+                                </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    
+                       
+                  </main>
+            </div>
+            
+            
+            
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy; Marinduque State University 2025</div>
+                            <div>
+                                <a href="#">Privacy Policy</a>
+                                &middot;
+                                <a href="#">Terms &amp; Conditions</a>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <!-- Logout Modal -->
+        <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="logoutModalLabel">Confirm Logout</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        Are you sure you want to logout?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                        <a href="../index.html" class="btn btn-danger">Yes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="../js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="../js/scripts.js"></script>
+        <script src="../js/simple-datatables.min.js" crossorigin="anonymous"></script>
+        <script src="../js/datatables-simple-demo.js"></script>
+        <script src="../js/custom.js"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+        <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+        <script src="/resources/demos/external/jquery-mousewheel/jquery.mousewheel.js"></script>
+        <title>jQuery UI Dialog - Default functionality</title>
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+        <link rel="stylesheet" href="/resources/demos/style.css">
+       
+
+        <script>
+            
+            // Simple alert
+            function showAlert() {
+                alert("Hello! This is a JavaScript Alert");
+            }
+        </script>
+        <script>
+            $( function() {
+                var availableTags = [
+                    "ActionScript",
+                    "AppleScript",
+                    "Asp",
+                    "BASIC",
+                    "C",
+                    "C++",
+                    "Clojure",
+                    "COBOL",
+                    "ColdFusion",
+                    "Erlang",
+                    "Fortran",
+                    "Groovy",
+                    "Haskell",
+                    "Java",
+                    "JavaScript",
+                    "Lisp",
+                    "Perl",
+                    "PHP",
+                    "Python",
+                    "Ruby",
+                    "Scala",
+                    "Scheme"
+                  ];
+                  function split( val ) {
+                    return val.split( /,\s*/ );
+                  }
+                  function extractLast( term ) {
+                    return split( term ).pop();
+                  }
+               
+                  $( "#tags" )
+                    // don't navigate away from the field on tab when selecting an item
+                    .on( "keydown", function( event ) {
+                      if ( event.keyCode === $.ui.keyCode.TAB &&
+                          $( this ).autocomplete( "instance" ).menu.active ) {
+                        event.preventDefault();
+                      }
+                    })
+                    .autocomplete({
+                      minLength: 0,
+                      source: function( request, response ) {
+                        // delegate back to autocomplete, but extract the last term
+                        response( $.ui.autocomplete.filter(
+                          availableTags, extractLast( request.term ) ) );
+                      },
+                      focus: function() {
+                        // prevent value inserted on focus
+                        return false;
+                      },
+                      select: function( event, ui ) {
+                        var terms = split( this.value );
+                        // remove the current input
+                        terms.pop();
+                        // add the selected item
+                        terms.push( ui.item.value );
+                        // add placeholder to get the comma-and-space at the end
+                        terms.push( "" );
+                        this.value = terms.join( ", " );
+                        return false;
+                      }
+                    });
+                } );
+            </script>
+            <script>
+              $( function() {
+                function handleShape( e ) {
+                  $( ".shape" )
+                    .removeClass( "circle pill square rectangle" )
+                    .addClass( $( e.target ).val() );
+                };
+                function handleToggle( e ) {
+                  var target = $( e.target );
+             
+                  if ( target.is( ".brand-toggle" ) ) {
+                    var checked = target.is( ":checked" ),
+                      value = $( "[name='brand']" )
+                        .filter( ":checked" )
+                        .attr( "data-" + target[ 0 ].id )
+                    $( ".shape" ).css( target[ 0 ].id, checked ? value : "" );
+                  } else {
+                    $( ".shape" ).toggleClass( target[ 0 ].id, target.is( ":checked") );
+                  }
+                }
+                function updateBrand() {
+                  handleShape( { target: $( "[name='shape']:checked" ) } );
+                  $( ".toggle:checked" ).each( function() {
+                    handleToggle( { target: $( this ) } );
+                  } );
+                }
+             
+                // Initalize widgets
+                $( "input" ).checkboxradio();
+                $( ".shape-bar, .brand" ).controlgroup();
+                $( ".toggles" ).controlgroup( {
+                  direction: "vertical"
+                } );
+             
+                // Bind event handlers
+                $( "[name='shape']").on( "change", handleShape );
+                $( ".toggle" ).on( "change", handleToggle );
+                $( "[name='brand']").on( "change", updateBrand );
+             
+                // Set initial values
+                updateBrand();
+              } );
+              </script>
+              <style>
+                .shape {
+                  margin-left: 4em;
+                  margin-top: 2.5em;
+                  height: 8em;
+                  width: 8em;
+                  box-shadow: 4px 4px 8px;
+                  color: #ccc;
+                  background-repeat: no-repeat;
+                  background-size: 90%;
+                  background-position: 50%;
+                }
+                .circle, .pill {
+                  border-radius: 8em;
+                }
+                .pill, .rectangle {
+                  width: 16em;
+                }
+                .square, .circle {
+                  margin-left: 9em;
+                }
+                .border {
+                  border: 2px solid #333333;
+                }
+                .toggles {
+                  width: 200px;
+                }
+                .toggle-wrap, .shape {
+                  display: inline-block;
+                  vertical-align: top;
+                }
+                .controls {
+                  background: #ccc;
+                  padding: 1em;
+                  display: inline-block;
+                }
+              </style>
+                <style>
+                    .ui-controlgroup-vertical {
+                    width: 150px;
+                    }
+                    .ui-controlgroup.ui-controlgroup-vertical > button.ui-button,
+                    .ui-controlgroup.ui-controlgroup-vertical > .ui-controlgroup-label {
+                    text-align: center;
+                    }
+                    #car-type-button {
+                    width: 120px;
+                    }
+                    .ui-controlgroup-horizontal .ui-spinner-input {
+                    width: 20px;
+                    }
+                </style>
+                <script>
+                  $( function() {
+                    $( ".controlgroup" ).controlgroup()
+                    $( ".controlgroup-vertical" ).controlgroup({
+                      "direction": "vertical"
+                    });
+                  } );
+                  </script>
+                    <script>
+                        $( function() {
+                          $( "#datepicker" ).datepicker({
+                            showOtherMonths: true,
+                            selectOtherMonths: true
+                          });
+                        } );
+                    </script>
+                    <script>
+                        $( function() {
+                            $( "#dialog" ).dialog();
+                        } );
+                    </script>
+                    <script>
+                        $( function() {
+                          $( "#menu" ).menu();
+                        } );
+                    </script>
+                    <style>
+                        .ui-menu { width: 150px; }
+                    </style>
+                    <script>
+                        $( function() {
+                          var progressTimer,
+                            progressbar = $( "#progressbar" ),
+                            progressLabel = $( ".progress-label" ),
+                            dialogButtons = [{
+                              text: "Cancel Download",
+                              click: closeDownload
+                            }],
+                            dialog = $( "#dialog" ).dialog({
+                              autoOpen: false,
+                              closeOnEscape: false,
+                              resizable: false,
+                              buttons: dialogButtons,
+                              open: function() {
+                                progressTimer = setTimeout( progress, 2000 );
+                              },
+                              beforeClose: function() {
+                                downloadButton.button( "option", {
+                                  disabled: false,
+                                  label: "Start Download"
+                                });
+                              }
+                            }),
+                            downloadButton = $( "#downloadButton" )
+                              .button()
+                              .on( "click", function() {
+                                $( this ).button( "option", {
+                                  disabled: true,
+                                  label: "Downloading..."
+                                });
+                                dialog.dialog( "open" );
+                              });
+                       
+                          progressbar.progressbar({
+                            value: false,
+                            change: function() {
+                              progressLabel.text( "Current Progress: " + progressbar.progressbar( "value" ) + "%" );
+                            },
+                            complete: function() {
+                              progressLabel.text( "Complete!" );
+                              dialog.dialog( "option", "buttons", [{
+                                text: "Close",
+                                click: closeDownload
+                              }]);
+                              $(".ui-dialog button").last().trigger( "focus" );
+                            }
+                          });
+                       
+                          function progress() {
+                            var val = progressbar.progressbar( "value" ) || 0;
+                       
+                            progressbar.progressbar( "value", val + Math.floor( Math.random() * 3 ) );
+                       
+                            if ( val <= 99 ) {
+                              progressTimer = setTimeout( progress, 50 );
+                            }
+                          }
+                       
+                          function closeDownload() {
+                            clearTimeout( progressTimer );
+                            dialog
+                              .dialog( "option", "buttons", dialogButtons )
+                              .dialog( "close" );
+                            progressbar.progressbar( "value", false );
+                            progressLabel
+                              .text( "Starting download..." );
+                            downloadButton.trigger( "focus" );
+                          }
+                        } );
+                    </script>
+                    <style>
+                        #progressbar {
+                          margin-top: 20px;
+                        }
+                       
+                        .progress-label {
+                          font-weight: bold;
+                          text-shadow: 1px 1px 0 #fff;
+                        }
+                       
+                        .ui-dialog-titlebar-close {
+                          display: none;
+                        }
+                    </style>
+                    <script>
+                        $( function() {
+                          $( "#speed" ).selectmenu();
+                       
+                          $( "#files" ).selectmenu();
+                       
+                          $( "#number" )
+                            .selectmenu()
+                            .selectmenu( "menuWidget" )
+                              .addClass( "overflow" );
+                       
+                          $( "#salutation" ).selectmenu();
+                        } );
+                      </script>
+                        <style>
+                          fieldset {
+                            border: 0;
+                          }
+                          label {
+                            display: block;
+                            margin: 30px 0 0 0;
+                          }
+                          .overflow {
+                            height: 200px;
+                          }
+                        </style>
+                        <script>
+                            $( function() {
+                              function hexFromRGB(r, g, b) {
+                                var hex = [
+                                  r.toString( 16 ),
+                                  g.toString( 16 ),
+                                  b.toString( 16 )
+                                ];
+                                $.each( hex, function( nr, val ) {
+                                  if ( val.length === 1 ) {
+                                    hex[ nr ] = "0" + val;
+                                  }
+                                });
+                                return hex.join( "" ).toUpperCase();
+                              }
+                              function refreshSwatch() {
+                                var red = $( "#red" ).slider( "value" ),
+                                  green = $( "#green" ).slider( "value" ),
+                                  blue = $( "#blue" ).slider( "value" ),
+                                  hex = hexFromRGB( red, green, blue );
+                                $( "#swatch" ).css( "background-color", "#" + hex );
+                              }
+                           
+                              $( "#red, #green, #blue" ).slider({
+                                orientation: "horizontal",
+                                range: "min",
+                                max: 255,
+                                value: 127,
+                                slide: refreshSwatch,
+                                change: refreshSwatch
+                              });
+                              $( "#red" ).slider( "value", 255 );
+                              $( "#green" ).slider( "value", 140 );
+                              $( "#blue" ).slider( "value", 60 );
+                            } );
+                          </script>
+                          <style>
+                                #red, #green, #blue {
+                                  float: left;
+                                  clear: left;
+                                  width: 300px;
+                                  margin: 15px;
+                                }
+                                #swatch {
+                                  width: 120px;
+                                  height: 100px;
+                                  margin-top: 18px;
+                                  margin-left: 350px;
+                                  background-image: none;
+                                }
+                                #red .ui-slider-range { background: #ef2929; }
+                                #red .ui-slider-handle { border-color: #ef2929; }
+                                #green .ui-slider-range { background: #8ae234; }
+                                #green .ui-slider-handle { border-color: #8ae234; }
+                                #blue .ui-slider-range { background: #729fcf; }
+                                #blue .ui-slider-handle { border-color: #729fcf; }
+                          </style>
+                            <script>
+                              $( function() {
+                                var spinner = $( "#spinner" ).spinner();
+                             
+                                $( "#disable" ).on( "click", function() {
+                                  if ( spinner.spinner( "option", "disabled" ) ) {
+                                    spinner.spinner( "enable" );
+                                  } else {
+                                    spinner.spinner( "disable" );
+                                  }
+                                });
+                                $( "#destroy" ).on( "click", function() {
+                                  if ( spinner.spinner( "instance" ) ) {
+                                    spinner.spinner( "destroy" );
+                                  } else {
+                                    spinner.spinner();
+                                  }
+                                });
+                                $( "#getvalue" ).on( "click", function() {
+                                  alert( spinner.spinner( "value" ) );
+                                });
+                                $( "#setvalue" ).on( "click", function() {
+                                  spinner.spinner( "value", 5 );
+                                });
+                             
+                                $( "button" ).button();
+                              } );
+                              </script>
+                              <script>
+                                  $( function() {
+                                    $( "#tabs" ).tabs();
+                                  } );
+                              </script>
+                              <script>
+                                  $( function() {
+                                    $( document ).tooltip();
+                                  } );
+                              </script>
+                              <style>
+                                  label {
+                                    display: inline-block;
+                                    width: 5em;
+                                  }
+                              </style>
+    </body>
+</html>
